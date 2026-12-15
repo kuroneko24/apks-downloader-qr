@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Login MediaFire ke TV</title>
+<style>
+  :root { --green:#16a34a; --dark:#14281d; --muted:#5f7a68; --line:#cfe9d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px 16px 40px; background:#f7fdf9; color:var(--dark);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:430px; margin:0 auto; background:#fff; border:1px solid #bbf7d0;
+         border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(11,122,59,.10); }
+  h1 { margin:0 0 6px; font-size:22px; }
+  p { margin:0 0 12px; line-height:1.45; }
+  .muted { color:var(--muted); font-size:14px; }
+  .session { display:inline-block; margin:0 0 14px; padding:6px 10px; border-radius:9px;
+             background:#ecfdf3; color:#0b7a3b; font:600 13px/1.3 ui-monospace,Consolas,monospace;
+             letter-spacing:.08em; }
+  label { display:block; font-size:13px; font-weight:600; color:#33513e; margin:12px 0 0; }
+  input { width:100%; padding:13px; margin-top:6px; border:1px solid var(--line);
+          border-radius:11px; font-size:16px; background:#fff; color:var(--dark); }
+  input:focus { outline:2px solid #86efac; border-color:var(--green); }
+  button { width:100%; padding:15px; margin-top:18px; border:0; border-radius:11px;
+           background:var(--green); color:#fff; font-size:16px; font-weight:700; }
+  button:disabled { opacity:.6; }
+  .status { margin-top:14px; font-size:14px; min-height:20px; }
+  .status.ok { color:#0b7a3b; font-weight:600; }
+  .status.err { color:#b91c1c; font-weight:600; }
+  .warn { margin-top:18px; padding-top:14px; border-top:1px solid #e6f4ec;
+          color:var(--muted); font-size:12px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Login MediaFire</h1>
+  <p class="muted">Masukkan akun MediaFire kamu. Kata sandi <b>dienkripsi di HP ini</b> dan hanya TV
+     yang memindainya bisa membukanya. Server perantara hanya melihat data acak.</p>
+  <span class="session" id="session">SESI -</span>
+  <form id="form" hidden>
+    <label for="email">Email MediaFire</label>
+    <input id="email" type="email" inputmode="email" autocomplete="username"
+           autocapitalize="none" spellcheck="false" placeholder="nama@email.com" required>
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi MediaFire" required>
+    <button id="send" type="submit">Kirim ke TV</button>
+  </form>
+  <p id="status" class="status"></p>
+  <p class="warn">Halaman ini tidak menyimpan apa pun. Jangan tutup halaman sebelum muncul pesan terkirim.
+     Kalau TV belum menerima, cukup kirim ulang.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var RELAY = "https://ntfy.sh";
+  var statusEl = document.getElementById("status");
+  var form = document.getElementById("form");
+  var sessionEl = document.getElementById("session");
+  var sendBtn = document.getElementById("send");
+  var busy = false;
+
+  function say(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+  function stop(text) {
+    if (form) form.hidden = true;
+    say(text, "err");
+  }
+
+  var params = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var session = (params.get("s") || "").trim().toLowerCase();
+  var keyText = (params.get("k") || "").trim();
+
+  if (!/^[a-z0-9]{8,40}$/.test(session) || !/^[A-Za-z0-9_-]{20,64}$/.test(keyText)) {
+    stop("QR tidak valid atau sudah kedaluwarsa. Buka ulang layar QR di TV, lalu pindai lagi.");
+    return;
+  }
+
+  sessionEl.textContent = "SESI " + session.slice(0, 8).toUpperCase();
+  form.hidden = false;
+
+  function b64urlToBytes(text) {
+    var s = text.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64url(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  async function encrypt(keyBytes, payload) {
+    var key = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["encrypt"]);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var data = new TextEncoder().encode(JSON.stringify(payload));
+    var sealed = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, data));
+    var out = new Uint8Array(iv.length + sealed.length);
+    out.set(iv, 0);
+    out.set(sealed, iv.length);
+    return bytesToB64url(out);
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (busy) return;
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+    if (!email || !password) {
+      say("Isi email dan kata sandi dulu.", "err");
+      return;
+    }
+    busy = true;
+    sendBtn.disabled = true;
+    say("Mengenkripsi dan mengirim...");
+    try {
+      if (password.length > 200 || email.length > 200) throw new Error("Data terlalu panjang.");
+      var keyBytes = b64urlToBytes(keyText);
+      if (keyBytes.length !== 32) throw new Error("Kunci QR tidak valid.");
+      var blob = await encrypt(keyBytes, {
+        s: session, u: email, p: password, t: Date.now()
+      });
+      var response = await fetch(RELAY + "/apksdl-" + session, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: blob
+      });
+      say("Terkirim ✓ Kembali ke TV dan tunggu hasil login.", "ok");
+      document.getElementById("password").value = "";
+    } catch (error) {
+      var message = (error && error.message) ? error.message : "tidak diketahui";
+      say("Gagal mengirim (" + message + "). Periksa internet HP lalu coba lagi.", "err");
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
