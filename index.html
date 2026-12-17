@@ -53,7 +53,10 @@
 <script>
 (function () {
   "use strict";
-  var RELAY = "https://ntfy.sh";
+  // ntfy.sh memblokir publish dari browser (header Sec-Fetch-Site: cross-site
+  // dipasang browser paksa). Server komunitas berikut tidak memblokir, dan TV
+  // berlangganan ke keduanya sekaligus.
+  var RELAYS = ["https://ntfy.hostux.net", "https://ntfy.envs.net"];
   var statusEl = document.getElementById("status");
   var form = document.getElementById("form");
   var sessionEl = document.getElementById("session");
@@ -125,18 +128,38 @@
       var blob = await encrypt(keyBytes, {
         s: session, u: email, p: password, t: Date.now()
       });
-      // ntfy.sh memblokir publish yang membawa header Origin (anti-abuse
-      // browser). GET dengan mode "no-cors" tidak mengirim Origin, jadi
-      // lolos. Setelah itu topik dibaca untuk memastikan pesan benar-benar
-      // masuk, supaya "Terkirim" tidak bohong.
-      await fetch(RELAY + "/apksdl-" + session + "/publish?message="
-              + encodeURIComponent(blob), { mode: "no-cors" });
-      var check = await fetch(RELAY + "/apksdl-" + session + "/json?poll=1&since=10m");
-      if (!check.ok) throw new Error("server relay: HTTP " + check.status);
-      var log = await check.text();
-      if (log.indexOf('"event":"message"') < 0) {
-        throw new Error("relay belum meneruskan pesan, coba lagi");
+      // Kirim ke server pertama yang berhasil, lalu baca balik topiknya
+      // untuk memastikan pesan benar-benar masuk (supaya "Terkirim" tidak
+      // bohong). Kalau kirim sukses tapi pesan tidak terlihat, dianggap gagal.
+      var sent = false;
+      var lastError = "";
+      for (var i = 0; i < RELAYS.length && !sent; i++) {
+        try {
+          var response = await fetch(RELAYS[i] + "/apksdl-" + session, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: blob
+          });
+          if (!response.ok) {
+            lastError = RELAYS[i] + " -> HTTP " + response.status;
+            continue;
+          }
+          var check = await fetch(RELAYS[i] + "/apksdl-" + session + "/json?poll=1&since=10m");
+          if (!check.ok) {
+            lastError = RELAYS[i] + " -> cek gagal HTTP " + check.status;
+            continue;
+          }
+          var log = await check.text();
+          if (log.indexOf('"event":"message"') < 0) {
+            lastError = RELAYS[i] + " -> pesan tidak terlihat";
+            continue;
+          }
+          sent = true;
+        } catch (e) {
+          lastError = RELAYS[i] + " -> " + ((e && e.message) || "gagal");
+        }
       }
+      if (!sent) throw new Error(lastError || "semua server relay gagal");
       say("Terkirim ✓ Kembali ke TV dan tunggu hasil login.", "ok");
       document.getElementById("password").value = "";
     } catch (error) {
