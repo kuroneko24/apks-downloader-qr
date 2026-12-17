@@ -127,10 +127,10 @@
       });
       var response = await fetch(RELAY + "/apksdl-" + session, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
         body: blob
       });
+      if (!response.ok) throw new Error("server relay: HTTP " + response.status);
       say("Terkirim ✓ Kembali ke TV dan tunggu hasil login.", "ok");
       document.getElementById("password").value = "";
     } catch (error) {
