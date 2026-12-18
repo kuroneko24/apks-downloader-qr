@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-18T04:42:10.122Z",
+  "generator": "apks-downloader/update-catalog",
+  "catalog_folder": "mikhaylaAPPS",
+  "size_unit": "byte",
+  "apps": [
+    {
+      "id": "adixtream",
+      "name": "AdiXtream",
+      "aliases": [
+        "AdiXtream",
+        "Adi Xtream"
+      ],
+      "package": "com.adixtream.app",
+      "version_name": "4.8.5",
+      "version_code": 92,
+      "size": 81529638,
+      "sha256": "02a10c0d93c305fd8360338a55e99d99e042196df5bc98dbd27bf1da2fb520c9",
+      "download_url": "",
+      "page_url": "https://sfile.co/pt0EQAKl0H2",
+      "source": "sfile",
+      "source_url": "https://sfile.co/pt0EQAKl0H2",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "aura-tv",
+      "name": "Aura TV",
+      "aliases": [
+        "Aura TV",
+        "AuraTV",
+        "Aura"
+      ],
+      "package": "com.luthpunk.aurastream",
+      "version_name": "1.2.8",
+      "version_code": 114,
+      "size": 7612978,
+      "sha256": "33a4c0b6746dbe10f7107c59bb8a113af98691fc12a6e2a96cc3f20c0daf4ac6",
+      "download_url": "https://github.com/luthpunk/aura-tv-assets/releases/download/app-update/aura-tv-release.apk",
+      "page_url": "",
+      "source": "github_raw_json",
+      "source_url": "https://raw.githubusercontent.com/luthpunk/aura-tv-assets/main/update.json",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "bone-tv",
+      "name": "BONE TV",
+      "aliases": [
+        "BONE TV",
+        "BONETV",
+        "Bone TV"
+      ],
+      "package": "com.bonetv.iptv",
+      "version_name": "3.2",
+      "version_code": 32,
+      "size": 11723629,
+      "sha256": "0153f39a2a543a7533e11e49237ab5b9ded11909d6a77008da4a39cf5b612ab6",
+      "download_url": "",
+      "page_url": "https://sfile.co/FtnzaVsXX0r",
+      "source": "sfile",
+      "source_url": "https://sfile.co/FtnzaVsXX0r",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "cloudstream",
+      "name": "CloudStream",
+      "aliases": [
+        "CloudStream",
+        "Cloud Stream"
+      ],
+      "package": "com.bayustecu.stecustream",
+      "version_name": "4.8.0",
+      "version_code": 68,
+      "size": 80649523,
+      "sha256": "ad9c8d2e5b894cb465eca85a45694604d181cb760c9cb85ee7538f4ba1bc5936",
+      "download_url": "",
+      "page_url": "https://sfile.co/tRODxbuEjV6",
+      "source": "sfile",
+      "source_url": "https://sfile.co/tRODxbuEjV6",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "dopaminetv",
+      "name": "DopamineTV",
+      "aliases": [
+        "DopamineTV",
+        "Dopamine TV"
+      ],
+      "package": "com.dopaminetv",
+      "version_name": "1.0.9",
+      "version_code": 13,
+      "size": 17920502,
+      "sha256": "e1ebf35a3c5d244612eec3dcd517be321c58189b785670aa2697626f38d5c5a6",
+      "download_url": "",
+      "page_url": "https://sfile.co/nToi5dbLjIj",
+      "source": "sfile",
+      "source_url": "https://sfile.co/nToi5dbLjIj",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "faae-tv",
+      "name": "FaaeTV",
+      "aliases": [
+        "FaaeTV",
+        "Faae TV"
+      ],
+      "package": "com.faae.faaetv",
+      "version_name": "1.26.24",
+      "version_code": 24,
+      "size": 8982240,
+      "sha256": "a6c40b26a1848174d9e8bca79d6bf2ad68777a204434adbb32978258a57e47e1",
+      "download_url": "https://github.com/Ferarchel28/FaaeTV/releases/download/V.1.26.24/FaaeTV_V.1.26.24.apk",
+      "page_url": "",
+      "source": "github_release",
+      "source_url": "https://github.com/Ferarchel28/FaaeTV/releases/latest",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "fctv33",
+      "name": "FCTV33 TV",
+      "aliases": [
+        "FCTV33",
+        "FCTV33 TV"
+      ],
+      "package": "com.fctv77.tv",
+      "version_name": "3.0.322",
+      "version_code": 322,
+      "size": 22270706,
+      "sha256": "06062ed105a4ff39b84de9bf9a41e9ae5e7dbd6dbd10dda5c0ffe145b9a11fef",
+      "download_url": "",
+      "page_url": "https://sfile.co/r4OZm8bDcJP",
+      "source": "sfile",
+      "source_url": "https://sfile.co/r4OZm8bDcJP",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "gvision",
+      "name": "Gvision V3",
+      "aliases": [
+        "Gvision V3",
+        "Gvision",
+        "Gvision TV",
+        "GVision"
+      ],
+      "package": "bayustecu.gvision.v3",
+      "version_name": "3",
+      "version_code": 83,
+      "size": 9687897,
+      "sha256": "f5e57e83ab7280fe0b9e892af783b7ab522cd1dfb63a0c2fca668965bfeaed69",
+      "download_url": "",
+      "page_url": "https://sfile.co/hwjkKSODkwl",
+      "source": "sfile",
+      "source_url": "https://sfile.co/hwjkKSODkwl",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "icn-playtv",
+      "name": "iCN PlayTV",
+      "aliases": [
+        "iCN PlayTV",
+        "iCNPlayTV",
+        "ICN PlayTV"
+      ],
+      "package": "com.icnplay.id",
+      "version_name": "1.1",
+      "version_code": 17,
+      "size": 8391998,
+      "sha256": "50f8b1f47ba42a75e2194535ca5ba68a1a19b5c861766d7d79d1cb1514671bd6",
+      "download_url": "",
+      "page_url": "https://sfile.co/JELONsVxoWi",
+      "source": "sfile",
+      "source_url": "https://sfile.co/JELONsVxoWi",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "idlix",
+      "name": "IDLIX",
+      "aliases": [
+        "IDLIX",
+        "Idlix"
+      ],
+      "package": "",
+      "version_name": "",
+      "version_code": -1,
+      "size": 0,
+      "sha256": "",
+      "download_url": "",
+      "page_url": "",
+      "source": "mediafire",
+      "source_url": "",
+      "manual": true,
+      "status": "manual",
+      "note": "Belum ada sumber update; unduh manual dari folder mikhaylaAPPS."
+    },
+    {
+      "id": "ion-tv",
+      "name": "ION TV",
+      "aliases": [
+        "ION TV",
+        "IONTV"
+      ],
+      "package": "com.ion.tv",
+      "version_name": "1.1.11",
+      "version_code": 22,
+      "size": 9579447,
+      "sha256": "",
+      "download_url": "https://raw.githubusercontent.com/ion-tv/iontv/main/ion-tv-1.1.11.apk",
+      "page_url": "",
+      "source": "github_raw_file",
+      "source_url": "https://github.com/ion-tv/iontv",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "kltra-tv",
+      "name": "KltraTV",
+      "aliases": [
+        "KltraTV",
+        "Kltra TV",
+        "Kltratv"
+      ],
+      "package": "com.kltra.tv",
+      "version_name": "3.1.1 - Hikari",
+      "version_code": 31,
+      "size": 15042746,
+      "sha256": "332bc83cb1554ab27ea90a44034227869cad0cd1f84e79fa9afd96ba0bcfec43",
+      "download_url": "",
+      "page_url": "https://sfile.co/ViL6ARkuEd6",
+      "source": "sfile",
+      "source_url": "https://sfile.co/ViL6ARkuEd6",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "kotakawan",
+      "name": "KotakAwan",
+      "aliases": [
+        "KotakAwan",
+        "Kotak Awan"
+      ],
+      "package": "com.kotakawan.app",
+      "version_name": "1.0.1",
+      "version_code": 2,
+      "size": 15788515,
+      "sha256": "5b28116c17df6977bb7d661169b920d38c325a88b82d0f01cbacc586791c5402",
+      "download_url": "https://github.com/ssemyy-sds/kotakawan/releases/download/v1.0.1/KotakAwan-v1.0.1.apk",
+      "page_url": "",
+      "source": "github_release",
+      "source_url": "https://github.com/ssemyy-sds/kotakawan/releases/latest",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "mbah-kliwon",
+      "name": "MBAH KLIWON KARAOKE TV",
+      "aliases": [
+        "MBAH KLIWON KARAOKE TV",
+        "MBAH KLIWON",
+        "KLIWON"
+      ],
+      "package": "",
+      "version_name": "",
+      "version_code": -1,
+      "size": 0,
+      "sha256": "",
+      "download_url": "",
+      "page_url": "",
+      "source": "mediafire",
+      "source_url": "",
+      "manual": true,
+      "status": "manual",
+      "note": "Belum ada sumber update; unduh manual dari folder mikhaylaAPPS."
+    },
+    {
+      "id": "moviebox-tv",
+      "name": "MovieBoxTV",
+      "aliases": [
+        "MovieBoxTV",
+        "MovieBox TV",
+        "MovieBox"
+      ],
+      "package": "com.community.mbox.tv",
+      "version_name": "1.2.0.0923.03",
+      "version_code": 50040025,
+      "size": 43277882,
+      "sha256": "b193d3d8d5c31d3ab030c88ca8829544579f0959f0ab8451ea804eda9f7cfd9c",
+      "download_url": "",
+      "page_url": "https://sfile.co/jkzYQIKKiyn",
+      "source": "sfile",
+      "source_url": "https://sfile.co/jkzYQIKKiyn",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "smarttube",
+      "name": "SmartTube",
+      "aliases": [
+        "SmartTube",
+        "Smart Tube"
+      ],
+      "package": "org.smarttube.stable",
+      "version_name": "32.97",
+      "version_code": 2487,
+      "size": 35556465,
+      "sha256": "0942e84feef8beb3e1c31e6e03bfe403eaaa1b8b0e6dd203bedb42a9808d397a",
+      "download_url": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_universal.apk",
+      "page_url": "",
+      "source": "github_release",
+      "source_url": "https://github.com/yuliskov/SmartTube/releases/latest",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "tivora",
+      "name": "TIVORA",
+      "aliases": [
+        "TIVORA",
+        "Tivora V1.3",
+        "TIVORA V1.3"
+      ],
+      "package": "com.tivoratv.rama",
+      "version_name": "1.3",
+      "version_code": 4,
+      "size": 4451399,
+      "sha256": "fceb5e8d65ecfa8004f11fa61e0804efa6cfe05215914b8fc1498a5080297690",
+      "download_url": "",
+      "page_url": "https://sfile.co/updcXSWJG1c",
+      "source": "sfile",
+      "source_url": "https://sfile.co/updcXSWJG1c",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "tyvix",
+      "name": "TYVIX",
+      "aliases": [
+        "TYVIX",
+        "Tyvix"
+      ],
+      "package": "",
+      "version_name": "",
+      "version_code": -1,
+      "size": 0,
+      "sha256": "",
+      "download_url": "",
+      "page_url": "",
+      "source": "mediafire",
+      "source_url": "",
+      "manual": true,
+      "status": "manual",
+      "note": "Kandidat Sfile tidak cocok versi/ukuran; unduh manual dari mikhaylaAPPS."
+    },
+    {
+      "id": "youtube-khusus-tv",
+      "name": "YouTube Khusus TV Android (Tanpa Iklan)",
+      "aliases": [
+        "YouTube Khusus TV Android (Tanpa Iklan)",
+        "YouTube Khusus TV",
+        "YouTube Tanpa Iklan",
+        "Youtube Khusus TV"
+      ],
+      "package": "io.yash.meetuby.tv",
+      "version_name": "1.1.2",
+      "version_code": 10102,
+      "size": 42420778,
+      "sha256": "b596032311b2d3c431b3a87373709ca292ed487d3daf52385eb253b720c05085",
+      "download_url": "",
+      "page_url": "https://sfile.co/SWwN0fWwFxG",
+      "source": "sfile",
+      "source_url": "https://sfile.co/SWwN0fWwFxG",
+      "manual": false,
+      "status": "ok"
+    },
+    {
+      "id": "youtube-no-iklan",
+      "name": "Youtube No iklan",
+      "aliases": [
+        "Youtube No iklan",
+        "YouTube No Iklan",
+        "TizenTube",
+        "Youtube No ads"
+      ],
+      "package": "io.gh.reisxd.tizentube.cobalt",
+      "version_name": "2.0.3",
+      "version_code": 203,
+      "size": 80570825,
+      "sha256": "72a3527f520db3a1b414916ad96481244e451c41e272ae33344ae5e79abb37dd",
+      "download_url": "https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk",
+      "page_url": "",
+      "source": "github_release",
+      "source_url": "https://github.com/reisxd/TizenTubeCobalt/releases/latest",
+      "manual": false,
+      "status": "ok"
+    }
+  ]
+}
