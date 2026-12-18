@@ -1,0 +1,70 @@
+name: Perbarui catalog.json
+
+# Memindai 20 aplikasi katalog `mikhaylaAPPS` (GitHub Releases, GitHub raw,
+# Sfile, manual MediaFire) lalu menulis `catalog.json` di root repo.
+# TV membaca berkas itu lewat GitHub Pages / raw, jadi daftar versi tetap
+# segar walau PC dalam keadaan mati.
+
+on:
+  schedule:
+    # 02:17 UTC setiap hari (09:17 WIB). Jam ganjil menghindari antrean
+    # penjadwal GitHub yang padat tepat di awal jam.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/update-catalog.mjs'
+      - '.github/workflows/catalog.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Buat catalog.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/update-catalog.mjs --out catalog.json --verbose
+
+      - name: Validasi hasil
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const doc = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
+            const apps = doc.apps || [];
+            const ok = apps.filter((a) => a.status === "ok").length;
+            const manual = apps.filter((a) => a.status === "manual").length;
+            const bad = apps.filter((a) => a.status === "error").length;
+            console.log(`apps=${apps.length} ok=${ok} manual=${manual} error=${bad}`);
+            if (apps.length < 20) throw new Error("katalog tidak lengkap");
+            if (ok < 15) throw new Error("terlalu banyak sumber gagal: " + bad);
+          '
+
+      - name: Simpan perubahan
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- catalog.json; then
+            echo "catalog.json belum berubah, tidak ada commit."
+            exit 0
+          fi
+          git add catalog.json
+          git commit -m "catalog: perbarui versi $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
