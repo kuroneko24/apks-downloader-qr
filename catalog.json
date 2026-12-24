@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T08:47:11.127Z",
+  "updated_at": "2026-12-24T08:51:13.178Z",
   "generator": "apks-downloader/update-catalog",
   "catalog_folder": "mikhaylaAPPS",
   "size_unit": "byte",
@@ -112,8 +112,8 @@
       "package": "com.faae.faaetv",
       "version_name": "1.26.25",
       "version_code": 25,
-      "size": 8901331,
-      "sha256": "0896bc5f1ecabf7387db9015aa1fc61edee3d7ba177dd40223aa42078f349c5f",
+      "size": 8906322,
+      "sha256": "301281bd2ffba39291c30378dfd0d1695b3aff6d7fc2faa5331a396813bd3b7f",
       "download_url": "https://github.com/Ferarchel28/FaaeTV/releases/download/V.1.26.25/FaaeTV_V.1.26.25.apk",
       "page_url": "",
       "source": "github_release",
